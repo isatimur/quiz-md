@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/quiz-md/main/schema/quiz-md.schema.json",
+  "title": "Quiz",
+  "description": "A pub quiz: a title and rounds of questions with answers. The Markdown input parses to this shape, and the engine reads it as JSON too.",
+  "type": "object",
+  "required": ["title", "rounds"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The name of the quiz. It heads every page." },
+    "venue": { "type": "string", "maxLength": 60, "description": "Where the quiz takes place." },
+    "date": { "type": "string", "maxLength": 40, "description": "The date, written as it should print." },
+    "host": { "type": "string", "maxLength": 60, "description": "The host line on the running-order card." },
+    "teams": { "type": "integer", "minimum": 2, "maximum": 40, "default": 8, "description": "The number of teams. It sets the rows of the scoreboard." },
+    "theme": { "enum": ["tavern", "chalk", "gameshow", "gazette", "ticket"], "default": "tavern" },
+    "paper": { "enum": ["a4", "letter"], "default": "a4" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the pages right to left."
+    },
+    "labels": {
+      "type": "object",
+      "description": "Replace the fixed words the engine prints, for a quiz in another language.",
+      "additionalProperties": false,
+      "properties": {
+        "round": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "roundShort": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "teamName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "team": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "score": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "total": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "scoreboard": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "answerKey": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "hostOnly": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "runningOrder": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tiebreaker": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tiebreakerShort": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "picture": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "questions": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "points": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "teams": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["questions"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "maxLength": 60, "description": "The round's name, such as \"Around the World\"." },
+          "note": { "type": "string", "maxLength": 240, "description": "A note for the host. It prints on the cue card only." },
+          "questions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "description": "Up to 20 questions, or up to 12 in a picture round. In a picture round every question has a picture.",
+            "items": {
+              "type": "object",
+              "required": ["a"],
+              "additionalProperties": false,
+              "properties": {
+                "q": { "type": "string", "maxLength": 300, "description": "The question. Optional when the question has a picture." },
+                "a": { "type": "string", "minLength": 1, "maxLength": 160, "description": "The answer. It prints on host pages only." },
+                "points": { "type": "integer", "minimum": 1, "maximum": 20, "default": 1 },
+                "picture": {
+                  "type": "object",
+                  "required": ["src"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "src": { "type": "string", "minLength": 1, "description": "A PNG, JPEG, GIF, WebP or SVG file path relative to the quiz file, or an https:// URL." },
+                    "alt": { "type": "string", "maxLength": 120, "description": "What the picture shows, for the host. Do not name the answer." }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tiebreaker": {
+      "type": "object",
+      "required": ["q", "a"],
+      "additionalProperties": false,
+      "properties": {
+        "q": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "a": { "type": "string", "minLength": 1, "maxLength": 160 }
+      }
+    }
+  }
+}

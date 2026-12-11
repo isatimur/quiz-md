@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quiz-md · Write your questions, get a pub-quiz pack to print.</title>
+<meta name="description" content="Write your questions, get a pub-quiz pack to print: team answer sheets, host cue cards, an answer key and a scoreboard. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/quiz-md/">
+<meta name="theme-color" content="#1c4533">
+<meta property="og:type" content="website">
+<meta property="og:title" content="quiz-md: quiz night, sorted">
+<meta property="og:description" content="Write your questions, get a pub-quiz pack to print.">
+<meta property="og:url" content="https://isatimur.github.io/quiz-md/">
+<meta property="og:image" content="https://isatimur.github.io/quiz-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="quiz-md: a printed pub-quiz pack on a wooden table, with answer sheets, host cue cards and a scoreboard.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..900;1,8..60,400..700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="table" aria-hidden="true"></div>
+    <div class="board" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="mark" href="./" aria-label="quiz-md home">quiz-md</a>
+      <nav aria-label="Main"><a href="#install">Install</a><a href="https://github.com/isatimur/quiz-md">GitHub</a><a href="#examples">Examples</a></nav>
+    </header>
+
+    <div class="hero-copy">
+      <h1 id="hero-title">quiz<span>-md</span></h1>
+      <p class="tagline">Open-source agent skill.<br>Zero-dependency CLI.</p>
+      <p class="lede">Write your questions, get a pub-quiz pack to print: team answer sheets, host cue cards, an answer key and a scoreboard.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#how">Get started</a>
+        <a class="btn btn-line" href="https://github.com/isatimur/quiz-md">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="lamp" aria-hidden="true"></div>
+      <div class="coaster" aria-hidden="true"></div>
+      <a class="prop p-sheet2" href="examples/lantern-arms-tavern.html"><img src="shots/tavern-sheet2.jpg" width="1191" height="1684" alt="Team answer sheet for round 2 in the tavern theme: a team-name box and ten numbered lines"></a>
+      <a class="prop p-cue" href="examples/lantern-arms-tavern.html"><img src="shots/tavern-cue.jpg" width="596" height="842" alt="Host cue card for round 1: five questions, each with its answer in bold"></a>
+      <a class="prop p-board" href="examples/lantern-arms-tavern.html"><img src="shots/tavern-board.jpg" width="1191" height="1684" alt="Scoreboard with a row for each of eight teams and a column for each of five rounds"></a>
+      <a class="prop p-sheet" href="examples/lantern-arms-tavern.html"><img src="shots/tavern-sheet.jpg" width="1191" height="1684" alt="Team answer sheet for round 1, Around the World: bottle-green type on parchment inside a notched frame"></a>
+    </div>
+  </section>
+
+  <section id="how" class="sec" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Three steps to quiz night</h2>
+      <div class="rule"></div>
+      <ol class="steps">
+        <li class="step">
+          <h3>Write your questions</h3>
+          <p>One Markdown file. A heading starts a round. Each question has its answer on the next line.</p>
+<pre><code><span class="k">## Round 1: Around the World</span>
+1. What is the capital of Australia?
+   A: Canberra
+2. Which river flows through Paris? (2 points)
+   A: The Seine</code></pre>
+        </li>
+        <li class="step">
+          <h3>Ask your agent</h3>
+          <p>The skill checks the file, shows you the themes and renders the pack. Or run the CLI yourself.</p>
+<pre><code><span class="c"># nothing to install first</span>
+npx github:isatimur/quiz-md render quiz.md --teams 8</code></pre>
+        </li>
+        <li class="step">
+          <h3>Print and play</h3>
+          <p>Open the HTML file and print it. Hand one set of answer sheets to each team. Keep the cue cards, the answer key and the scoreboard at the bar.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pack" class="sec dark" aria-labelledby="pack-title">
+    <div class="wrap">
+      <p class="eyebrow">In the pack</p>
+      <h2 id="pack-title">Everything the night needs</h2>
+      <p class="sec-lede">Every image on this page is real output from the engine. Open one to see the whole pack.</p>
+      <div class="pack">
+        <figure>
+          <a href="examples/lantern-arms-tavern.html"><img src="shots/tavern-sheet.jpg" width="1191" height="1684" loading="lazy" alt="Answer sheet for round 1 with a team-name box, ten numbered lines and a score box"></a>
+          <figcaption><b>Team answer sheets</b>One per round, with a team-name box, numbered lines and a score box. Answers never print on them.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/lantern-arms-tavern.html"><img src="shots/tavern-pics.jpg" width="1191" height="1684" loading="lazy" alt="Picture round sheet: nine flags in a grid, each with a numbered line below"></a>
+          <figcaption><b>Picture rounds</b>Give each question a picture. The sheet lays them out in a grid, and the file embeds them.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/lantern-arms-tavern.html"><img src="shots/tavern-key.jpg" width="1191" height="1684" loading="lazy" alt="Answer key: five rounds of answers in two columns, marked host only"></a>
+          <figcaption><b>Answer key and cue cards</b>The host reads from A6 cue cards, four to a page. The key puts every answer on one sheet for marking.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/lantern-arms-tavern.html"><img src="shots/tavern-board.jpg" width="1191" height="1684" loading="lazy" alt="Scoreboard grid: eight team rows, five round columns, a tie-breaker column and a total"></a>
+          <figcaption><b>Scoreboard</b>A grid sized to your rounds and teams, with the points for each round and a tie-breaker column.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="sec" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="eyebrow">Themes</p>
+      <h2 id="themes-title">Five looks, one quiz</h2>
+      <p class="sec-lede">Each theme has its own type and layout. The same quiz file prints in any of them.</p>
+      <div class="themes">
+        <figure class="theme">
+          <a class="theme-art" href="examples/lantern-arms-tavern.html">
+            <img class="t-sheet" src="shots/tavern-sheet.jpg" width="1191" height="1684" loading="lazy" alt="Tavern theme answer sheet: bottle green on parchment with a notched frame">
+            <img class="t-board" src="shots/tavern-board.jpg" width="1191" height="1684" loading="lazy" alt="">
+            <img class="t-cue" src="shots/tavern-cue.jpg" width="596" height="842" loading="lazy" alt="">
+          </a>
+          <figcaption><b>tavern</b>Bottle green on parchment, a heavy old-style serif, a notched frame.</figcaption>
+        </figure>
+        <figure class="theme">
+          <a class="theme-art" href="examples/lantern-arms-chalk.html">
+            <img class="t-sheet" src="shots/chalk-sheet.jpg" width="1191" height="1684" loading="lazy" alt="Chalk theme answer sheet: a blackboard band with chalk lettering over white paper">
+            <img class="t-board" src="shots/chalk-board.jpg" width="1191" height="1684" loading="lazy" alt="">
+            <img class="t-cue" src="shots/chalk-cue.jpg" width="596" height="842" loading="lazy" alt="">
+          </a>
+          <figcaption><b>chalk</b>Blackboard bands and chalk lettering over clean white paper.</figcaption>
+        </figure>
+        <figure class="theme">
+          <a class="theme-art" href="examples/lantern-arms-gameshow.html">
+            <img class="t-sheet" src="shots/gameshow-sheet.jpg" width="1191" height="1684" loading="lazy" alt="Gameshow theme answer sheet: a yellow title panel with a thick navy outline and numbers in roundels">
+            <img class="t-board" src="shots/gameshow-board.jpg" width="1191" height="1684" loading="lazy" alt="">
+            <img class="t-cue" src="shots/gameshow-cue.jpg" width="596" height="842" loading="lazy" alt="">
+          </a>
+          <figcaption><b>gameshow</b>Navy and buzzer yellow, fat display type, numbers in roundels.</figcaption>
+        </figure>
+        <figure class="theme">
+          <a class="theme-art" href="examples/lantern-arms-gazette.html">
+            <img class="t-sheet" src="shots/gazette-sheet.jpg" width="1191" height="1684" loading="lazy" alt="Gazette theme answer sheet: a centred newspaper masthead between thick and thin rules">
+            <img class="t-board" src="shots/gazette-board.jpg" width="1191" height="1684" loading="lazy" alt="">
+            <img class="t-cue" src="shots/gazette-cue.jpg" width="596" height="842" loading="lazy" alt="">
+          </a>
+          <figcaption><b>gazette</b>A broadsheet masthead in black ink only. Kind to the office printer.</figcaption>
+        </figure>
+        <figure class="theme">
+          <a class="theme-art" href="examples/lantern-arms-ticket.html">
+            <img class="t-sheet" src="shots/ticket-sheet.jpg" width="1191" height="1684" loading="lazy" alt="Ticket theme answer sheet: tall red condensed capitals and dotted perforation lines">
+            <img class="t-board" src="shots/ticket-board.jpg" width="1191" height="1684" loading="lazy" alt="">
+            <img class="t-cue" src="shots/ticket-cue.jpg" width="596" height="842" loading="lazy" alt="">
+          </a>
+          <figcaption><b>ticket</b>An admit-one stub: tall condensed capitals, monospace labels, signal red.</figcaption>
+        </figure>
+        <div class="theme-note">
+          <p><b>Not sure which?</b>Run <code>preview</code>. It puts your quiz in every theme side by side, so you pick with your own questions on the page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="sec dark" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="eyebrow">Install</p>
+      <h2 id="install-title">Pick your way in</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <p>Then ask for a quiz pack.</p>
+          <pre><code>/plugin marketplace add isatimur/quiz-md
+/plugin install quiz-md@quiz-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <p>Cursor, Codex and others.</p>
+          <pre><code>npx skills add isatimur/quiz-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <p>Straight from GitHub.</p>
+          <pre><code>npx github:isatimur/quiz-md render quiz.md</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. No dependencies. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+
+  <section id="examples" class="sec" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="eyebrow">Examples</p>
+      <h2 id="examples-title">Five quizzes to start from</h2>
+      <p class="sec-lede">The people and places are invented. The answers are true. Each quiz file is in the repository.</p>
+      <ul class="examples">
+        <li><a href="examples/lantern-arms-tavern.html"><b>The Lantern Arms Quiz Night</b><span>Five rounds, a flag picture round and a tie-breaker for eight teams.</span><i>tavern</i></a></li>
+        <li><a href="examples/family-night-gameshow.html"><b>Hazelbrook Family Quiz</b><span>Four short rounds for children and parents, with a shapes picture round.</span><i>gameshow</i></a></li>
+        <li><a href="examples/office-social-ticket.html"><b>Brightwater Studio Friday Quiz</b><span>Three quick rounds with two-point and three-point questions.</span><i>ticket</i></a></li>
+        <li><a href="examples/science-society-gazette.html"><b>Larkfield Science Society Quiz</b><span>Forty questions and a two-page scoreboard for 24 teams.</span><i>gazette</i></a></li>
+        <li><a href="examples/arabic-night-chalk.html"><b>مسابقة ليلة الخميس</b><span>An Arabic quiz, right to left, with every printed label translated.</span><i>chalk</i></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <p><a class="wordmark" href="./">quiz-md</a></p>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/isatimur/quiz-md">Source on GitHub</a></li>
+        <li>Open source under the MIT licence</li>
+      </ul>
+    </div>
+    <div>
+      <h2>More agent skills</h2>
+      <ul>
+        <li><a href="https://github.com/isatimur/presentation-md">presentation-md</a>: slide decks</li>
+        <li><a href="https://github.com/isatimur/menu-md">menu-md</a>: menus</li>
+        <li><a href="https://github.com/isatimur/invoice-md">invoice-md</a>: invoices</li>
+        <li><a href="https://github.com/isatimur/certificate-md">certificate-md</a>: certificates</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

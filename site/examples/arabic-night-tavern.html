@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسابقة ليلة الخميس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..900;1,8..60,400..700&amp;family=Noto+Naskh+Arabic:wght@400;700&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8d5cd;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:28px;padding:32px 16px}
+ol,ul{list-style:none}
+.page{position:relative;flex:none;width:var(--page-w);height:var(--page-h);overflow:hidden;display:flex;flex-direction:column;
+  padding:17mm 18mm 15mm;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:11pt;line-height:1.35;
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 36px rgba(0,0,0,.16);break-after:page;break-inside:avoid;overflow-wrap:anywhere}
+.frame{position:absolute;inset:8mm;pointer-events:none}
+.quiz-name{font-size:9pt;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* Team answer sheet */
+.sheet-head{flex:none;position:relative}
+.round-line{display:flex;align-items:baseline;gap:5mm;margin-top:2.5mm}
+.round-no{font-family:var(--display);font-weight:var(--display-weight,700);font-size:36pt;line-height:1;color:var(--accent);white-space:nowrap}
+.round-rule{flex:1;min-width:8mm;border-bottom:1.2pt solid var(--line);transform:translateY(-2.2mm)}
+.round-count{font-size:9pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.round-title{font-size:15pt;line-height:1.2;font-style:italic;margin-top:2mm}
+.team-row{flex:none;display:flex;align-items:center;gap:5mm;margin-top:7mm}
+.team-label{font-family:var(--display);font-weight:700;font-size:13pt;white-space:nowrap}
+.team-box{flex:1;height:12.5mm;border:1.2pt solid var(--line)}
+.lines{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:3mm}
+.lines li{flex:1 1 0;max-height:19.5mm;min-height:0;display:flex;align-items:flex-end;gap:2.5mm}
+.lines .n{font-family:var(--display);font-weight:700;font-size:13pt;line-height:1;min-width:9.5mm;font-variant-numeric:tabular-nums}
+.lines .rule,.tb-row .rule,.pic-line .rule{flex:1;border-bottom:.8pt solid var(--line);margin-bottom:.5mm}
+.pts{font-size:8.5pt;font-weight:600;color:var(--muted);white-space:nowrap}
+.tb-row{flex:none;display:flex;align-items:flex-end;gap:4mm;margin-top:8mm;height:9mm}
+.tb-label{font-family:var(--display);font-weight:700;font-size:11pt;line-height:1;white-space:nowrap}
+.sheet-foot{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;margin-top:7mm}
+.foot-meta{font-size:9pt;color:var(--muted)}
+.score{display:flex;align-items:center;gap:3mm;font-family:var(--display);font-weight:700;font-size:12pt;white-space:nowrap}
+.score-box{display:block;width:21mm;height:11.5mm;border:1.2pt solid var(--line)}
+
+/* Picture round sheet */
+.pics{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4mm 6mm;margin-top:6mm}
+.pic{display:flex;flex-direction:column;min-height:0;min-width:0}
+.pic-frame{position:relative;flex:1;min-height:0;border:.8pt solid var(--line);background:#fff}
+.pic-frame img{position:absolute;top:2.5mm;left:2.5mm;width:calc(100% - 5mm);height:calc(100% - 5mm);object-fit:contain}
+.pic-line{flex:none;display:flex;align-items:flex-end;gap:2mm;height:10.5mm}
+.pic-line .n{font-family:var(--display);font-weight:700;font-size:12pt;line-height:1}
+
+/* Host cue cards: four A6 cards on one page */
+.page.cues{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.cue{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:10.5mm 10.5mm 9mm;font-size:calc(12pt * var(--scale,1))}
+.cue:nth-child(odd){border-inline-end:.5pt dashed var(--cut)}
+.cue:nth-child(-n+2){border-bottom:.5pt dashed var(--cut)}
+.cue .frame{inset:4.5mm}
+.cue-head{flex:none;padding-bottom:.55em;margin-bottom:.6em;border-bottom:1pt solid var(--line)}
+.cue-kicker{display:flex;justify-content:space-between;gap:1em;font-size:.6em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cue-kicker span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cue-h{font-family:var(--display);font-weight:var(--display-weight,700);font-size:1.5em;line-height:1.08;color:var(--accent);margin-top:.25em}
+.cue-sub{font-size:.95em;font-style:italic;line-height:1.2;margin-top:.15em}
+.cue-body{flex:1;min-height:0;overflow:hidden}
+.cue-note{font-size:.82em;font-style:italic;color:var(--muted);margin-bottom:.7em;padding-inline-start:.8em;border-inline-start:1.5pt solid var(--line)}
+.cue-list li{display:flex;gap:.55em}
+.cue-list li+li{margin-top:.62em}
+.cue-list .n{flex:none;min-width:1.5em;font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums}
+.qa{flex:1;min-width:0}
+.q{line-height:1.3}
+.q .pts{font-size:.7em;margin-inline-start:.4em}
+.a{line-height:1.3;font-weight:700;color:var(--accent);margin-top:.1em}
+.a-tag{display:inline-block;font-family:var(--display);font-size:.72em;font-weight:700;letter-spacing:.04em;padding:0 .4em;margin-inline-end:.35em;border:1pt solid currentColor;border-radius:.2em;vertical-align:.1em}
+.cue-pic{display:block;height:3.4em;max-width:100%;object-fit:contain;object-position:left center;margin-bottom:.25em;border:.6pt solid var(--line);background:#fff;padding:.15em}
+.order-meta{font-size:.82em;color:var(--muted);margin-bottom:.8em}
+.order-list li{display:flex;align-items:baseline;gap:.5em;font-size:.92em}
+.order-list li+li{margin-top:.42em}
+.order-list .n{flex:none;min-width:1.4em;font-family:var(--display);font-weight:700}
+.order-list .t{flex:0 1 auto;min-width:0}
+.order-list .dots{flex:1;min-width:1em;border-bottom:1pt dotted var(--line);transform:translateY(-.25em)}
+.order-list .c{flex:none;font-size:.8em;color:var(--muted);white-space:nowrap}
+.order-total{margin-top:.9em;padding-top:.6em;border-top:1pt solid var(--line);font-size:.86em;font-weight:700}
+
+/* Answer key and scoreboard */
+.doc-head{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:6mm;padding-bottom:3mm;border-bottom:1.2pt solid var(--line)}
+.doc-h{font-family:var(--display);font-weight:var(--display-weight,700);font-size:30pt;line-height:1;color:var(--accent);margin-top:2mm}
+.stamp{flex:none;font-size:9pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:1.2mm 3mm;border:1.2pt solid var(--accent);color:var(--accent);white-space:nowrap}
+.key-cols{flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:9mm;margin-top:6mm;font-size:calc(11pt * var(--scale,1))}
+.key-block+.key-block{margin-top:1.3em}
+.key-h{display:flex;align-items:baseline;gap:.5em;font-family:var(--display);font-weight:700;font-size:1.12em;line-height:1.2;color:var(--accent);padding-bottom:.25em;margin-bottom:.4em;border-bottom:.8pt solid var(--line)}
+.key-h .t{flex:1;min-width:0;font-family:var(--body);font-weight:400;font-style:italic;font-size:.88em;color:var(--ink)}
+.key-h .c{flex:none;font-family:var(--body);font-size:.72em;font-weight:600;color:var(--muted)}
+.key-list li{display:flex;gap:.5em;line-height:1.3;padding:.14em 0}
+.key-list .n{flex:none;min-width:1.6em;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.key-list .v{flex:1;min-width:0}
+.key-list .pts{font-size:.72em;align-self:center}
+.key-q{font-size:.9em;font-style:italic;margin-bottom:.2em}
+.board-grid{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:7mm;border:1.2pt solid var(--line)}
+.b-row{flex:0 1 24mm;min-height:0;display:grid;grid-template-columns:minmax(0,3.4fr) repeat(var(--cols),minmax(0,1fr)) minmax(0,1.5fr)}
+.b-row+.b-row{border-top:.8pt solid var(--line)}
+.b-row>span{display:flex;align-items:center;min-width:0;padding:0 2.5mm}
+.b-row>span+span{border-inline-start:.8pt solid var(--line);justify-content:center}
+.b-head{flex:none;height:13mm;background:var(--head-bg);color:var(--head-ink);font-family:var(--display);font-weight:700;font-size:11pt}
+.b-head>span{flex-direction:column;justify-content:center;line-height:1.05;white-space:nowrap}
+.b-head>span:first-child{align-items:flex-start}
+.b-head small{font-family:var(--body);font-size:6.5pt;font-weight:600;letter-spacing:.04em;opacity:.8}
+.board .sheet-foot{margin-top:auto;padding-top:6mm}
+.b-row .b-n{font-style:normal;font-family:var(--display);font-weight:700;font-size:11pt;color:var(--muted)}
+.b-row .b-total{background:var(--total-bg,transparent)}
+.b-head .b-total{background:transparent}
+
+[dir=rtl] *{letter-spacing:0 !important}
+[dir=rtl] .round-title,[dir=rtl] .cue-sub,[dir=rtl] .cue-note,[dir=rtl] .key-h .t,[dir=rtl] .key-q{font-style:normal}
+
+/* Theme preview */
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.previews{display:flex;flex-wrap:wrap;justify-content:center;gap:36px}
+.preview-pages{display:flex;gap:14px;zoom:.34}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  body{background:none;padding:0;display:block;min-height:0}
+  .page{box-shadow:none}
+  .page:last-of-type{break-after:auto}
+}
+
+.theme-tavern{--paper:#f1e6cd;--ink:#1c4533;--muted:#5d6f5c;--accent:#1c4533;--line:#1c4533;--cut:#8d8a72;--head-bg:#1c4533;--head-ink:#f4ead2;--total-bg:rgba(28,69,51,.07);
+  --display:"Source Serif 4","Source Serif Pro","Iowan Old Style",Georgia,"Noto Naskh Arabic","Times New Roman",serif;--body:var(--display);--display-weight:800}
+.theme-tavern .page{background:
+  radial-gradient(ellipse 70% 50% at 18% 8%,rgba(255,250,232,.75),transparent 70%),
+  radial-gradient(ellipse 60% 45% at 88% 96%,rgba(201,178,128,.34),transparent 70%),
+  radial-gradient(ellipse 40% 30% at 96% 4%,rgba(201,178,128,.22),transparent 70%),
+  var(--paper)}
+.theme-tavern .frame{border:6mm solid transparent;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'60'%20height%3D'60'%3E%3Cpath%20d%3D'M18%202H42A16%2016%200%200%200%2058%2018V42A16%2016%200%200%200%2042%2058H18A16%2016%200%200%200%202%2042V18A16%2016%200%200%200%2018%202Z'%20fill%3D'none'%20stroke%3D'%231c4533'%20stroke-width%3D'2.1'%2F%3E%3C%2Fsvg%3E") 20 / 6mm stretch}
+.theme-tavern .cue .frame{border-width:4.2mm;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'60'%20height%3D'60'%3E%3Cpath%20d%3D'M18%202H42A16%2016%200%200%200%2058%2018V42A16%2016%200%200%200%2042%2058H18A16%2016%200%200%200%202%2042V18A16%2016%200%200%200%2018%202Z'%20fill%3D'none'%20stroke%3D'%231c4533'%20stroke-width%3D'2.6'%2F%3E%3C%2Fsvg%3E") 20 / 4.2mm stretch}
+.theme-tavern .page:not(.cues){padding:19mm 21mm 17mm}
+.theme-tavern .round-no{font-size:50pt;font-weight:900;letter-spacing:-.015em}
+.theme-tavern .round-rule{border-bottom-width:1.6pt;transform:translateY(-3mm)}
+.theme-tavern .round-title{font-weight:500;font-size:17pt}
+.theme-tavern .team-label{font-size:15.5pt;font-weight:800}
+.theme-tavern .team-box{height:14mm;border-width:1.6pt}
+.theme-tavern .lines .n{font-size:15.5pt;font-weight:800;min-width:11mm}
+.theme-tavern .lines .rule,.theme-tavern .tb-row .rule{border-bottom-width:1.1pt}
+.theme-tavern .score{font-size:14pt}
+.theme-tavern .score-box{border-width:1.6pt}
+.theme-tavern .team-box,.theme-tavern .score-box{background:rgba(255,252,240,.5)}
+.theme-tavern .cue{padding:11.5mm 11.5mm 10mm}
+.theme-tavern .cue-h{font-size:1.6em}
+.theme-tavern .doc-h{font-size:34pt}
+.theme-tavern .board .doc-head{justify-content:center;text-align:center;border-bottom:0;padding-bottom:0}
+.theme-tavern .board .doc-h{display:flex;align-items:center;gap:6mm}
+.theme-tavern .board .doc-h::before,.theme-tavern .board .doc-h::after{content:"";width:22mm;border-top:1.2pt solid var(--line)}
+.theme-tavern .board .doc-head>div{display:flex;flex-direction:column;align-items:center}
+
+</style>
+</head>
+<body>
+<div class="pack theme-tavern" style="display:contents">
+<section class="page sheet" data-part="teams">
+<div class="frame"></div>
+<header class="sheet-head"><p class="quiz-name" dir="auto">مسابقة ليلة الخميس</p>
+<div class="round-line"><h2 class="round-no">الجولة 1</h2><span class="round-rule"></span><span class="round-count">5 أسئلة</span></div>
+<p class="round-title" dir="auto">جغرافيا</p></header>
+<div class="team-row"><span class="team-label">اسم الفريق</span><span class="team-box"></span></div>
+<ol class="lines"><li><span class="n">1.</span><span class="rule"></span></li><li><span class="n">2.</span><span class="rule"></span></li><li><span class="n">3.</span><span class="rule"></span></li><li><span class="n">4.</span><span class="rule"></span></li><li><span class="n">5.</span><span class="rule"></span></li></ol>
+
+<footer class="sheet-foot"><span class="foot-meta" dir="auto">مقهى الفانوس · الخميس ٤ مارس</span><span class="score"><span>النتيجة</span><i class="score-box"></i><span>/ 5</span></span></footer>
+</section>
+<section class="page sheet" data-part="teams">
+<div class="frame"></div>
+<header class="sheet-head"><p class="quiz-name" dir="auto">مسابقة ليلة الخميس</p>
+<div class="round-line"><h2 class="round-no">الجولة 2</h2><span class="round-rule"></span><span class="round-count">5 أسئلة</span></div>
+<p class="round-title" dir="auto">علوم</p></header>
+<div class="team-row"><span class="team-label">اسم الفريق</span><span class="team-box"></span></div>
+<ol class="lines"><li><span class="n">1.</span><span class="rule"></span></li><li><span class="n">2.</span><span class="rule"></span></li><li><span class="n">3.</span><span class="rule"></span></li><li><span class="n">4.</span><span class="rule"></span><span class="pts">2 نقاط</span></li><li><span class="n">5.</span><span class="rule"></span></li></ol>
+<div class="tb-row"><span class="tb-label">سؤال الحسم</span><span class="rule"></span></div>
+<footer class="sheet-foot"><span class="foot-meta" dir="auto">مقهى الفانوس · الخميس ٤ مارس</span><span class="score"><span>النتيجة</span><i class="score-box"></i><span>/ 6</span></span></footer>
+</section>
+<section class="page cues" data-part="host">
+<article class="cue cue-order" data-fitbox><div class="frame"></div><header class="cue-head"><p class="cue-kicker"><span dir="auto">مسابقة ليلة الخميس</span><span>للمقدّم فقط</span></p>
+<h3 class="cue-h">ترتيب الجولات</h3></header>
+<div class="cue-body" data-fit><p class="order-meta" dir="auto">مقهى الفانوس · الخميس ٤ مارس · تقديم ليلى حداد</p>
+<ol class="order-list"><li><span class="n">1</span><span class="t" dir="auto">جغرافيا</span><span class="dots"></span><span class="c">5 أسئلة · 5 نقاط</span></li><li><span class="n">2</span><span class="t" dir="auto">علوم</span><span class="dots"></span><span class="c">5 أسئلة · 6 نقاط</span></li><li><span class="n">+</span><span class="t">سؤال الحسم</span><span class="dots"></span></li></ol>
+<p class="order-total">2 × الجولة · 10 أسئلة · 11 نقاط · 6 فرق</p></div></article>
+<article class="cue cue-round" data-fitbox><div class="frame"></div><header class="cue-head"><p class="cue-kicker"><span dir="auto">مسابقة ليلة الخميس</span><span>للمقدّم فقط</span></p>
+<h3 class="cue-h">الجولة 1</h3><p class="cue-sub" dir="auto">جغرافيا</p></header>
+<div class="cue-body" data-fit>
+<ol class="cue-list"><li><span class="n">1.</span><div class="qa"><p class="q" dir="auto">ما هي عاصمة اليابان؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>طوكيو</p></div></li><li><span class="n">2.</span><div class="qa"><p class="q" dir="auto">ما هو أكبر محيط في العالم؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>المحيط الهادئ</p></div></li><li><span class="n">3.</span><div class="qa"><p class="q" dir="auto">في أي قارة تقع مصر؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>أفريقيا</p></div></li><li><span class="n">4.</span><div class="qa"><p class="q" dir="auto">ما هي عاصمة فرنسا؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>باريس</p></div></li><li><span class="n">5.</span><div class="qa"><p class="q" dir="auto">ما هو أطول نهر في أفريقيا؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>نهر النيل</p></div></li></ol></div></article>
+<article class="cue cue-round" data-fitbox><div class="frame"></div><header class="cue-head"><p class="cue-kicker"><span dir="auto">مسابقة ليلة الخميس</span><span>للمقدّم فقط</span></p>
+<h3 class="cue-h">الجولة 2</h3><p class="cue-sub" dir="auto">علوم</p></header>
+<div class="cue-body" data-fit>
+<ol class="cue-list"><li><span class="n">1.</span><div class="qa"><p class="q" dir="auto">ما هو الكوكب المعروف بالكوكب الأحمر؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>المريخ</p></div></li><li><span class="n">2.</span><div class="qa"><p class="q" dir="auto">كم عدد أرجل العنكبوت؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>ثماني أرجل</p></div></li><li><span class="n">3.</span><div class="qa"><p class="q" dir="auto">ما هو أقرب نجم إلى الأرض؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>الشمس</p></div></li><li><span class="n">4.</span><div class="qa"><p class="q" dir="auto">ما هو الرمز الكيميائي للماء؟<span class="pts">2 نقاط</span></p><p class="a" dir="auto"><b class="a-tag">ج</b>H2O</p></div></li><li><span class="n">5.</span><div class="qa"><p class="q" dir="auto">كم عدد أيام الأسبوع؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>سبعة أيام</p></div></li></ol></div></article>
+<article class="cue cue-tiebreaker" data-fitbox><div class="frame"></div><header class="cue-head"><p class="cue-kicker"><span dir="auto">مسابقة ليلة الخميس</span><span>للمقدّم فقط</span></p>
+<h3 class="cue-h">سؤال الحسم</h3></header>
+<div class="cue-body" data-fit><ol class="cue-list"><li><div class="qa"><p class="q" dir="auto">كم عدد مفاتيح البيانو العادي؟</p><p class="a" dir="auto"><b class="a-tag">ج</b>88</p></div></li></ol></div></article>
+</section>
+<section class="page key" data-part="host">
+<div class="frame"></div>
+<header class="doc-head"><div><p class="quiz-name" dir="auto">مسابقة ليلة الخميس</p><h2 class="doc-h">مفتاح الإجابات</h2></div><span class="stamp">للمقدّم فقط</span></header>
+<div class="key-cols" data-fitbox data-fit><div class="key-col"><div class="key-block"><h3 class="key-h"><span>الجولة 1</span><span class="t" dir="auto">جغرافيا</span><span class="c">5 نقاط</span></h3>
+<ol class="key-list"><li><span class="n">1.</span><span class="v" dir="auto">طوكيو</span></li><li><span class="n">2.</span><span class="v" dir="auto">المحيط الهادئ</span></li><li><span class="n">3.</span><span class="v" dir="auto">أفريقيا</span></li><li><span class="n">4.</span><span class="v" dir="auto">باريس</span></li><li><span class="n">5.</span><span class="v" dir="auto">نهر النيل</span></li></ol></div></div><div class="key-col"><div class="key-block"><h3 class="key-h"><span>الجولة 2</span><span class="t" dir="auto">علوم</span><span class="c">6 نقاط</span></h3>
+<ol class="key-list"><li><span class="n">1.</span><span class="v" dir="auto">المريخ</span></li><li><span class="n">2.</span><span class="v" dir="auto">ثماني أرجل</span></li><li><span class="n">3.</span><span class="v" dir="auto">الشمس</span></li><li><span class="n">4.</span><span class="v" dir="auto">H2O</span><span class="pts">2 نقاط</span></li><li><span class="n">5.</span><span class="v" dir="auto">سبعة أيام</span></li></ol></div>
+<div class="key-block"><h3 class="key-h"><span>سؤال الحسم</span></h3><p class="key-q" dir="auto">كم عدد مفاتيح البيانو العادي؟</p><ol class="key-list"><li><span class="n">ج</span><span class="v" dir="auto">88</span></li></ol></div></div></div>
+</section>
+<section class="page board" data-part="host">
+<div class="frame"></div>
+<header class="doc-head"><div><p class="quiz-name" dir="auto">مسابقة ليلة الخميس</p><h2 class="doc-h">لوحة النتائج</h2></div></header>
+<div class="board-grid" style="--cols:3"><div class="b-row b-head"><span>الفريق</span><span>ج1<small>/ 5</small></span><span>ج2<small>/ 6</small></span><span>حسم</span><span class="b-total">المجموع<small>/ 11</small></span></div><div class="b-row"><span><i class="b-n">1</i></span><span></span><span></span><span></span><span class="b-total"></span></div><div class="b-row"><span><i class="b-n">2</i></span><span></span><span></span><span></span><span class="b-total"></span></div><div class="b-row"><span><i class="b-n">3</i></span><span></span><span></span><span></span><span class="b-total"></span></div><div class="b-row"><span><i class="b-n">4</i></span><span></span><span></span><span></span><span class="b-total"></span></div><div class="b-row"><span><i class="b-n">5</i></span><span></span><span></span><span></span><span class="b-total"></span></div><div class="b-row"><span><i class="b-n">6</i></span><span></span><span></span><span></span><span class="b-total"></span></div></div>
+<footer class="sheet-foot"><span class="foot-meta" dir="auto">مقهى الفانوس · الخميس ٤ مارس</span><span class="foot-meta">6 فرق</span></footer>
+</section>
+</div>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('[data-fitbox]').forEach(function(c){var b=c.hasAttribute('data-fit')?c:c.querySelector('[data-fit]');if(!b)return;var s=1;c.style.setProperty('--scale','1');while(b.scrollHeight>b.clientHeight+1&&s>0.56){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(b.scrollHeight>b.clientHeight+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

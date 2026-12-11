@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "quiz-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Write your questions, get a pub-quiz pack to print. Install via /plugin marketplace add isatimur/quiz-md or npx skills add isatimur/quiz-md.",
+  "plugins": [
+    {
+      "name": "quiz-md",
+      "source": "./",
+      "description": "quiz-md skill: rough notes → JSON → validate → theme previews → one print-ready HTML file.",
+      "homepage": "https://isatimur.github.io/quiz-md/",
+      "license": "MIT",
+      "keywords": ["print", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

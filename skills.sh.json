@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Quiz",
+      "description": "Write your questions, get a pub-quiz pack to print.",
+      "skills": ["quiz-md"]
+    }
+  ]
+}
