@@ -7,6 +7,10 @@
 
 Write your questions, get a pub-quiz pack to print.
 
+![A 14-second demo: someone asks an agent for a ten-question space quiz for a family night, the agent writes space-quiz.md, and the engine prints host cards with the answers](site/demo/demo.gif)
+
+A real run, not a mock-up: one sentence in, the agent writes the questions, the engine prints the pack. [Watch the MP4](site/demo/demo.mp4).
+
 ![The example card in the ruled theme: typewriter text on a ruled index card](site/shots/ruled.jpg)
 
 quiz-md is an agent skill for Claude Code, Cursor, Codex and other coding agents, with a zero-dependency Node CLI. Website: https://isatimur.github.io/quiz-md/
