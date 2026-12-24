@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- The skill, its references and the README described the note-card template this project started from. They now describe the quiz pack: the Markdown format, the five themes and the real commands. Agents now find the skill when someone asks for a quiz.
+- The README images point at files that exist.
+
+### Added
+
+- Tests that check every link in the docs, every quiz the docs show, and the theme names.
+
 ## [0.1.0] - 2026-12-11
 
 First release.
