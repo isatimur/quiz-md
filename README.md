@@ -7,6 +7,14 @@
 
 Write your questions, get a pub-quiz pack to print.
 
+![A sentence asks an agent for a space quiz; the agent writes quiz.md, and answer sheets, cue cards, an answer key and a scoreboard appear](docs/demo.gif)
+
+One sentence in, a six-page quiz pack out. The video shows a real run, sped up.
+
+```bash
+npx skills add isatimur/quiz-md
+```
+
 | Answer sheet, for the teams | Cue card, for the host | Scoreboard |
 | --- | --- | --- |
 | ![A team answer sheet in the gameshow theme: a yellow Round 1 header, a team name box and ten numbered lines](site/shots/gameshow-sheet.jpg) | ![A host cue card in the tavern theme: questions with their answers in green on parchment](site/shots/tavern-cue.jpg) | ![A scoreboard in the ticket theme with a row for each team and a column for each round](site/shots/ticket-board.jpg) |
@@ -74,6 +82,8 @@ A: 88
 ```
 
 The full format is in [skills/quiz-md/references/schema.md](skills/quiz-md/references/schema.md). The quizzes in [examples/](examples/) are ready to print; their venues and hosts are fictional.
+
+If quiz-md saves you an evening, a star helps other people find it.
 
 ## Themes
 

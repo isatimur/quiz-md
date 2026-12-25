@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "quiz-md",
   "displayName": "Quiz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Write your questions, get a pub-quiz pack to print. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/quiz-md.",
   "author": {
     "name": "Timur Isachenko",
