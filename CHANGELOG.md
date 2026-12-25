@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-25
+
+### Documentation
+
+- The README opens with a video of a real run: one sentence, the script the agent writes, and the result.
+
 ### Fixed
 
 - The skill, its references and the README described the note-card template this project started from. They now describe the quiz pack: the Markdown format, the five themes and the real commands. Agents now find the skill when someone asks for a quiz.

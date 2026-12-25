@@ -14,7 +14,7 @@ import { renderPack, renderPreview, PARTS } from './lib/render.mjs';
 import { PAPERS, PAPER_IDS, DEFAULT_PAPER } from './lib/papers.mjs';
 import { THEMES, THEME_IDS, DEFAULT_THEME } from './themes/index.mjs';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 const HELP = `quiz-md ${VERSION}: a Markdown file of questions to a printable pub-quiz pack
 

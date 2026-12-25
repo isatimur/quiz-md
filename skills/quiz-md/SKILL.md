@@ -4,7 +4,7 @@ description: Turn a list of questions or a topic into a print-ready pub-quiz pac
 license: MIT
 metadata:
   author: isatimur
-  version: "0.1.0"
+  version: "0.1.1"
   homepage: https://isatimur.github.io/quiz-md/
   repository: https://github.com/isatimur/quiz-md
 ---
